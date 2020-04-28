@@ -5,7 +5,7 @@
 Summary: X.Org X11 libXvMC runtime library
 Name: libXvMC
 Version: 1.0.10
-Release: 6%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
+Release: 7%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: http://www.x.org
@@ -77,6 +77,9 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %{_libdir}/pkgconfig/xvmc.pc
 
 %changelog
+* Thu Nov 21 2019 Benjamin Tissoires <benjamin.tissoires@redhat.com> 1.0.10-7
+- bump n-v-r for #1712609
+
 * Thu Jul 05 2018 Adam Jackson <ajax@redhat.com> - 1.0.10-6
 - Drop useless %%defattr
 
