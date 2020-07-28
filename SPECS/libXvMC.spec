@@ -4,8 +4,8 @@
 
 Summary: X.Org X11 libXvMC runtime library
 Name: libXvMC
-Version: 1.0.10
-Release: 7%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
+Version: 1.0.12
+Release: 1%{?gitdate:.%{gitdate}git%{gitversion}}%{?dist}
 License: MIT
 Group: System Environment/Libraries
 URL: http://www.x.org
@@ -15,7 +15,7 @@ Source0:    %{tarball}-%{gitdate}.tar.bz2
 Source1:    make-git-snapshot.sh
 Source2:    commitid
 %else
-Source0: http://xorg.freedesktop.org/archive/individual/lib/%{name}-%{version}.tar.bz2
+Source0: https://xorg.freedesktop.org/archive/individual/lib/%{name}-%{version}.tar.bz2
 %endif
 
 Requires: libX11 >= 1.5.99.902
@@ -62,7 +62,7 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %ldconfig_postun
 
 %files
-%doc COPYING README 
+%doc COPYING README.md
 %{_libdir}/libXvMC.so.1
 %{_libdir}/libXvMC.so.1.0.0
 %{_libdir}/libXvMCW.so.1
@@ -72,11 +72,16 @@ find $RPM_BUILD_ROOT -name '*.la' -exec rm -f {} ';'
 %files devel
 %doc XvMC_API.txt
 %{_includedir}/X11/extensions/XvMClib.h
+%{_includedir}/X11/extensions/vldXvMC.h
 %{_libdir}/libXvMC.so
 %{_libdir}/libXvMCW.so
 %{_libdir}/pkgconfig/xvmc.pc
+%{_libdir}/pkgconfig/xvmc-wrapper.pc
 
 %changelog
+* Wed Jun 03 2020 Benjamin Tissoires <benjamin.tissoires@redhat.com> - 1.0.12-1
+- libXvMC 1.0.12
+
 * Thu Nov 21 2019 Benjamin Tissoires <benjamin.tissoires@redhat.com> 1.0.10-7
 - bump n-v-r for #1712609
 
